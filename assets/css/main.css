@@ -1,3 +1,28 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html { color-scheme: light; scroll-padding-top: 5rem; }
+  body { font-family: 'Inter Variable', system-ui, sans-serif; background: #f9f9fb; color: #1a1c1d; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid #004ac6; outline-offset: 2px; border-radius: 0.25rem; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #b4c5ff; }
+  ::selection { background: #dbe1ff; }
+  dialog::backdrop { background: rgb(26 28 29 / 0.45); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { background: linear-gradient(135deg, #004ac6, #2563eb); @apply text-on-primary hover:brightness-110; }
+  .btn-secondary { @apply bg-secondary-container text-on-secondary-fixed hover:bg-secondary-fixed-dim; }
+  .btn-ghost { @apply text-primary hover:bg-primary/5; }
+  .btn-dark { @apply bg-white/10 text-white hover:bg-white/20; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold; }
+  .field { @apply min-h-10 w-full rounded-md bg-surface-container-high px-3 py-2 text-sm text-on-surface placeholder:text-on-surface-variant/80; }
+  .scroll-quiet { scrollbar-width: thin; scrollbar-color: #c3c6d7 transparent; }
+}

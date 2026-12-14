@@ -18,3 +18,9 @@ dist/
 # IDE-specific files
 .idea/
 .vscode/
+
+# macOS
+.DS_Store
+
+# Local build symlink
+dist
